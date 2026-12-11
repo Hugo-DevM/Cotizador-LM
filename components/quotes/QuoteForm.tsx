@@ -5,7 +5,6 @@ import type { UseFormRegister, FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { QuoteSchema } from "@/lib/schemas/quote";
 import type { QuoteFormValues } from "@/types/quote";
-import { DEFAULT_QUOTE_NUMBER, COMPANY } from "@/lib/constants/company";
 import { todayISO } from "@/lib/utils/date";
 import { mxn } from "@/lib/utils/currency";
 import { calculateTotals, rowTotal } from "@/lib/calculations/totals";
@@ -154,7 +153,7 @@ export function QuoteForm({ onSubmit, defaultValues }: QuoteFormProps) {
   } = useForm<QuoteFormValues>({
     resolver: zodResolver(QuoteSchema),
     defaultValues: {
-      number: DEFAULT_QUOTE_NUMBER,
+      number: "Pendiente",
       date: todayISO(),
       clientName: "",
       companyName: "",
@@ -183,18 +182,9 @@ export function QuoteForm({ onSubmit, defaultValues }: QuoteFormProps) {
         <h2 className={SECTION_TITLE}>Datos de la Cotización</h2>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className={LABEL}>Número de Cotización</label>
-            <input
-              {...register("number")}
-              inputMode="numeric"
-              onKeyDown={blockNonNumeric}
-              className={errors.number ? INPUT_ERR : INPUT}
-            />
-            {errors.number && (
-              <p className="text-xs text-red-500 mt-1">
-                {errors.number.message}
-              </p>
-            )}
+            <input type="hidden" {...register("number")} />
+            <p className={LABEL}>Folio de cotización</p>
+            <p className="text-sm text-gray-700">Se asigna al guardar</p>
           </div>
           <div>
             <label className={LABEL}>Fecha</label>
@@ -387,7 +377,7 @@ export function QuoteForm({ onSubmit, defaultValues }: QuoteFormProps) {
               d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
             />
           </svg>
-          Guardar y ver vista previa
+          Ver vista previa
         </button>
       </div>
     </form>

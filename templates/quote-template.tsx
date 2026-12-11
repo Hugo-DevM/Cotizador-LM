@@ -22,7 +22,7 @@ export function QuoteTemplate({ data }: QuoteTemplateProps) {
   const visibleItems = data.items.filter(
     (it) => it.description.trim() || parseFloat(it.quantity) > 0,
   );
-  const rows = Array.from({ length: TOTAL_ROWS }, (_, i) => ({
+  const rows = Array.from({ length: Math.max(TOTAL_ROWS, visibleItems.length) }, (_, i) => ({
     item: visibleItems[i] ?? null,
     alt: i % 2 !== 0,
   }));

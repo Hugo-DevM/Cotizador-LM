@@ -2,13 +2,12 @@ import puppeteer from 'puppeteer-core'
 import chromium from '@sparticuz/chromium'
 
 export async function generateQuotePDF(html: string): Promise<Buffer> {
-  const executablePath =
-    process.env.CHROME_EXECUTABLE_PATH ?? (await chromium.executablePath())
+  const localExecutable = process.env.CHROME_EXECUTABLE_PATH
 
   const browser = await puppeteer.launch({
-    args: chromium.args,
+    args: localExecutable ? undefined : chromium.args,
     defaultViewport: chromium.defaultViewport,
-    executablePath,
+    executablePath: localExecutable ?? (await chromium.executablePath()),
     headless: true,
   })
 

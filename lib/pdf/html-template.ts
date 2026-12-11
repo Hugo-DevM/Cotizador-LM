@@ -42,6 +42,13 @@ const label = `${cellR} background:${C.labelBg}; font-weight:600;`;
 
 const TOTAL_ROWS = 17;
 
+function escapeHTML(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
 export function buildQuoteHTML(data: QuoteSchemaInput): string {
   const logoDataUrl = getLogoDataUrl();
   const totals = calculateTotals(data.items, data.discount, data.shipping);
@@ -51,15 +58,15 @@ export function buildQuoteHTML(data: QuoteSchemaInput): string {
   );
 
   // ── 17 filas fijas de productos ──────────────────────────────────────────
-  const itemRows = Array.from({ length: TOTAL_ROWS }, (_, i) => {
+  const itemRows = Array.from({ length: Math.max(TOTAL_ROWS, visibleItems.length) }, (_, i) => {
     const item = visibleItems[i];
     const bg = i % 2 === 0 ? C.white : C.alt;
     if (item) {
       const total =
         (parseFloat(item.quantity) || 0) * (parseFloat(item.unitPrice) || 0);
       return `<tr style="background:${bg};min-height:22px;">
-        <td style="${softC}">${item.quantity}</td>
-        <td style="${soft}">${item.description}</td>
+        <td style="${softC}">${escapeHTML(item.quantity)}</td>
+        <td style="${soft}">${escapeHTML(item.description)}</td>
         <td style="${softR}">$${formatMXN(parseFloat(item.unitPrice) || 0)}</td>
         <td style="${softR}">$${formatMXN(total)}</td>
       </tr>`;
@@ -120,11 +127,11 @@ export function buildQuoteHTML(data: QuoteSchemaInput): string {
       <table style="margin:0 auto;border-collapse:collapse;font-size:9pt;">
         <tr>
           <td style="border:1px solid ${C.border};padding:3px 12px;color:${C.muted};font-weight:600;">Fecha</td>
-          <td style="border:1px solid ${C.border};padding:3px 12px;font-weight:700;">${formatDateMX(data.date)}</td>
+          <td style="border:1px solid ${C.border};padding:3px 12px;font-weight:700;">${escapeHTML(formatDateMX(data.date))}</td>
         </tr>
         <tr>
           <td style="border:1px solid ${C.border};padding:3px 12px;color:${C.muted};font-weight:600;">Nº</td>
-          <td style="border:1px solid ${C.border};padding:3px 12px;font-weight:700;">${data.number}</td>
+          <td style="border:1px solid ${C.border};padding:3px 12px;font-weight:700;">${escapeHTML(data.number)}</td>
         </tr>
       </table>
     </td>
@@ -136,11 +143,11 @@ export function buildQuoteHTML(data: QuoteSchemaInput): string {
   <tr>
     <td style="${cell} width:40%;vertical-align:top;padding:6px 8px;">
       <div style="font-size:7.5pt;font-weight:700;color:${C.muted};margin-bottom:2px;letter-spacing:.5px;">CLIENTE</div>
-      <div style="font-weight:700;font-size:10.5pt;">${data.clientName || "—"}</div>
+      <div style="font-weight:700;font-size:10.5pt;">${escapeHTML(data.clientName) || "—"}</div>
     </td>
     <td style="${cell} vertical-align:top;padding:6px 8px;">
       <div style="font-size:7.5pt;font-weight:700;color:${C.muted};margin-bottom:2px;letter-spacing:.5px;">EMPRESA</div>
-      <div style="font-weight:700;font-size:10.5pt;">${data.companyName || "—"}</div>
+      <div style="font-weight:700;font-size:10.5pt;">${escapeHTML(data.companyName) || "—"}</div>
     </td>
   </tr>
 </table>

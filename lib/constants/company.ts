@@ -15,4 +15,3 @@ export const TERMS = [
 ] as const;
 
 export const IVA_RATE = 0.16;
-export const DEFAULT_QUOTE_NUMBER = "20588";

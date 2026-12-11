@@ -33,7 +33,6 @@ function setStr(ws: XLSX.WorkSheet, addr: string, v: string) {
 
 export async function POST(req: NextRequest) {
   const body: CotizacionPayload = await req.json()
-  console.log('[cotizacion] body recibido:', JSON.stringify(body, null, 2))
 
   const tplPath = path.join(process.cwd(), 'public', 'COTIZADOR_TEMPLATE.xlsx')
   const wb = XLSX.read(fs.readFileSync(tplPath), { type: 'buffer' })
